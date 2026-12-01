@@ -98,3 +98,15 @@
 
 ### Deliverable 2 submission
 - Submitted Deliverable 2 via GRIPS on 15 November 2026. The `deliverable-2` tag identifies the submitted commit: [`cc0c0f4735578f69125aba701a74e7d30dbc0325`](https://github.com/burakdirlikli/lr-kallisto-reproduction/commit/cc0c0f4735578f69125aba701a74e7d30dbc0325).
+
+## 2026-12-01 — Deliverable 1 feedback and preparation for Deliverable 3
+
+- Reviewed the instructor's feedback on Deliverable 1. The selected Figure 1d–g panels and the CCC, Pearson and Spearman metrics were considered appropriate.
+- Kept Figure 1d–g as the reproduction target. Following the feedback, I will also measure running time and explicitly compare the exome-capture and non-capture conditions when discussing the scientific claim.
+
+### Storage and working directories on bs200
+- The available space on `bs200` was checked: `/loctmp` had 169 GiB free (421 GiB in total), compared with 297 GiB on 14 November. The 13 selected FASTQ files are about 147 GB compressed (about 137 GiB), so all inputs, indexes and intermediate files cannot be kept comfortably at the same time.
+- The home directory is located on the network file system `titannfs-stud2`. `quota -s` showed a user quota of 5120 MB (hard limit 5140 MB), of which 1442 MB was in use. The home directory is therefore only suitable for small results.
+- The data will be processed in stages: large files (FASTQ, references, indexes, `kb count` outputs) are stored in `/loctmp/dib56838/lrk/`, and small results, logs and runtime measurements are copied to `~/lrk-results/` after each stage. The non-capture (13H) data will be processed first, starting with panel f (13H, mm39), followed by the exome-capture (13G) data. Raw files will only be deleted after the corresponding results have been checked.
+- `/loctmp/dib56838` was created with `chmod 700`. Extended ACL entries inherited from `/loctmp` were found, including default entries that would have given other users access to new files; these were removed with `setfacl -b -k`. The subdirectories `ref/`, `fastq/`, `index/`, `runs/` and `authors/` were created.
+- A `tmux` session (`lrk`) was started so that long downloads and runs continue if the SSH connection drops; detaching and reattaching were tested.
