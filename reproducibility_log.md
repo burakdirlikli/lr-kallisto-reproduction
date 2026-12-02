@@ -123,3 +123,20 @@
 - The script cannot be run unchanged: the input paths refer to the authors' server, lines 320–323 require outputs of other tools (oarfish, bambu, IsoQuant), and lines 325–326 use older directory names. Axis labels and output file names are derived by splitting the input path at underscores, so the authors' output directory names must be kept and the parent path must not contain underscores.
 - `envs/kb_python.yaml` is identical to the project's `environment.yml`. No environment is specified for `comparison.py`; the existing `lr-kallisto-fig1` environment provides pandas 3.1.1, numpy 2.5.4, scipy 1.18.1 and matplotlib 3.11.2. `kb info` confirmed kb_python 0.29.1, kallisto 0.51.1 and bustools 0.44.1.
 - Deviation: instead of running Snakemake, the commands of the three relevant rules will be run directly with the same parameters, because Snakemake is not installed in the environment, `rule ALL` also requests single-cell outputs that depend on files on the authors' server, and all paths in the configuration would have to be changed.
+
+## 2026-12-02 — Data download, checksum verification and index construction
+
+### Download of the 13H data and the references
+- `/loctmp` had 169 GiB free before the download.
+- The four reference files (`mm39.fa.gz`, `mm39.gtf.gz`, `casteij.fa.gz`, `casteij.gtf.gz`) were downloaded from Zenodo record 13755772 to `/loctmp/dib56838/lrk/ref/` with `wget -c`.
+- The eleven 13H FASTQ files (ten ONT runs and the next1 Illumina R1 file) were downloaded from the IGVF portal to `/loctmp/dib56838/lrk/fastq/` with `wget -c -i urls_13H.txt`, inside the `tmux` session. The download finished after 50 min 17 s (11 files, 48 GB, average 16.2 MB/s). No errors were reported in the `wget` logs.
+- The sizes of all 15 files matched the sizes in the IGVF and Zenodo metadata.
+
+### Checksum verification
+- The expected MD5 checksums were retrieved from the IGVF API (`md5sum` field of each sequence file) and from the Zenodo API, and written to `md5_expected.txt`. `md5sum -c` reported `OK` for all 15 files (runtime 1 min 11 s). The results were saved to `md5_check.txt` in `~/lrk-results/`.
+- The IGVF checksum of the 13H Illumina R1 file (IGVFFI7638IJFU, `00bcecc5012670839b1b1bf9dc79757e`) is identical to the checksum of `B01_13H_R1.fastq.gz` in the authors' `config.yaml`, which confirms that the same file is used.
+
+### Index construction
+- GNU time is not installed on `bs200`. To measure runtime and peak memory, GNU time 1.10 was installed from conda-forge into a separate environment (`tools`), so that the analysis environment was not changed.
+- The four indexes are built with the authors' `build_ref` command and file names in `/loctmp/dib56838/lrk/index/`, wrapped in `time -v`. No thread count was specified, as in the authors' workflow. The logs are saved as `kbref_<genome>_k<k>.log` in `~/lrk-results/`.
+- `mm39`, k=63: completed in 6 min 22 s with a peak memory use of 3,288,176 kB and an average CPU use of 398%. The index file is 187 MB. `kb ref` warned that k=63 differs from the optimal length of 31, but built the index with k=63 as specified; calling the k=64 binary directly, as in the synthetic test, was not necessary.
