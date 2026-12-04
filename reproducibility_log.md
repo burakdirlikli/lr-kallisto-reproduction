@@ -154,3 +154,27 @@
 - The authors' configuration uses a single combined 13H ONT FASTQ file. Passing the ten IGVF files separately to `kb count` in bulk mode would treat them as separate samples, so the files were combined into one file.
 - The ten gzip-compressed files were concatenated with `cat` in the order of the IGVF run numbers (run 1 to run 10) into `13H_ONT_combined.fastq.gz`, without decompression (42.7 s). The size of the combined file (41,239,060,445 bytes) equals the sum of the ten files.
 - The MD5 checksum of the combined file (`a16a2f2bb0104fd3df7b7160d2c4a417`) differs from the checksum given in the authors' `config.yaml` (`fa164a6e35c56ab84d9c004131905ac9`). The authors' combined file could therefore not be reproduced byte for byte. Possible reasons include a different order of the runs, different compression, or a different version of the files before upload to IGVF; the available information does not allow these to be distinguished.
+
+## 2026-12-04
+
+### Quantification of the 13H samples
+
+- Four bulk quantifications were run for subpool 13H with kb count (kb_python 0.29.1, kallisto 0.51.1), using the parameters of the authors' workflow (--opt-off --parity single --tcc --matrix-to-directories; ONT additionally --long --threshold 0.8). The runs were executed sequentially in a tmux session, each wrapped in GNU time -v.
+- Output directories were named as in the authors' workflow (b01_<platform>_13H_bulk_k<k>_<genome>), because the authors' comparison script derives labels from these names.
+- Illumina (R1, IGVFFI7638IJFU), k31, mm39: 10:15.53 wall time, maximum RSS 2,108,192 kB, 683% CPU, exit status 0. During the first minutes of this run, the concatenation and MD5 computation of the 13H ONT files were running on the same machine, so the wall time may be slightly overestimated.
+- ONT (combined file), k63, mm39: 1:02:32 wall time, maximum RSS 2,107,560 kB, 782% CPU, exit status 0.
+- Illumina (R1), k31, CAST/EiJ: 9:42.83 wall time, maximum RSS 2,108,080 kB, 713% CPU, exit status 0.
+- ONT (combined file), k63, CAST/EiJ: 1:02:02 wall time, maximum RSS 2,107,540 kB, 788% CPU, exit status 0.
+- The two CAST/EiJ runs were queued to start automatically after the ONT mm39 run had finished, so no two quantifications overlapped.
+- Logs are stored in ~/lrk-results/kbcount_<platform>_13H_k<k>_<genome>.log.
+
+### Disk space management before the 13G download
+
+- Before the 13G download, 76 GB were free on /loctmp. The two 13G FASTQ files (ONT IGVFFI2224QAWI, 83,297,971,550 B; Illumina R1 IGVFFI6880QBPQ, 12,396,120,541 B) require approximately 89 GiB, so the remaining space was insufficient.
+- All four 13H quantifications had already completed with exit status 0, so the 13H input files were no longer required for the current analysis.
+- Two candidates of equal size (approximately 38.4 GiB) were considered for deletion: the ten original 13H ONT FASTQ files and the combined file 13H_ONT_combined.fastq.gz.
+- The combined file was deleted, and the ten original files were retained, for the following reasons:
+  - The original files are the primary data as distributed by IGVF, and their MD5 checksums had been verified against the IGVF metadata.
+  - The combined file is a derived file. It can be regenerated from the original files by concatenation (runs 1 to 10, approximately 43 s), and its MD5 checksum (a16a2f2bb0104fd3df7b7160d2c4a417) is recorded in this log, so a regenerated file can be verified to be identical.
+  - Deleting the original files instead would have required a new download (approximately 45 min) for any later re-run or verification against IGVF checksums.
+- After the deletion, 114 GB were free on /loctmp.
