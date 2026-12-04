@@ -140,3 +140,17 @@
 - GNU time is not installed on `bs200`. To measure runtime and peak memory, GNU time 1.10 was installed from conda-forge into a separate environment (`tools`), so that the analysis environment was not changed.
 - The four indexes are built with the authors' `build_ref` command and file names in `/loctmp/dib56838/lrk/index/`, wrapped in `time -v`. No thread count was specified, as in the authors' workflow. The logs are saved as `kbref_<genome>_k<k>.log` in `~/lrk-results/`.
 - `mm39`, k=63: completed in 6 min 22 s with a peak memory use of 3,288,176 kB and an average CPU use of 398%. The index file is 187 MB. `kb ref` warned that k=63 differs from the optimal length of 31, but built the index with k=63 as specified; calling the k=64 binary directly, as in the synthetic test, was not necessary.
+- `mm39`, k=31: completed in 4 min 47 s with a peak memory use of 2,968,032 kB and an average CPU use of 397%. The index file is 253 MB.
+- `casteij`, k=63: completed in 7 min 42 s with a peak memory use of 2,262,508 kB and an average CPU use of 311%. The index file is 174 MB.
+- `casteij`, k=31: completed in 6 min 6 s with a peak memory use of 1,866,112 kB and an average CPU use of 299%. The index file is 231 MB. All four `kb ref` runs ended with exit status 0 and were finished by 00:21 on 3 December.
+
+## 2026-12-03 — Combination of the 13H ONT runs and first quantification
+
+### Change of plan
+- Because of the remaining time, no separate pilot on a subset of reads was carried out. Instead, the smallest real run (13H Illumina against `mm39`) was used as the first test of the workflow on real data. Its result is also used for panel f.
+- The quantifications are run one after another, not in parallel, so that the runtime measurements are not affected by competing jobs.
+
+### Combination of the ten 13H ONT runs
+- The authors' configuration uses a single combined 13H ONT FASTQ file. Passing the ten IGVF files separately to `kb count` in bulk mode would treat them as separate samples, so the files were combined into one file.
+- The ten gzip-compressed files were concatenated with `cat` in the order of the IGVF run numbers (run 1 to run 10) into `13H_ONT_combined.fastq.gz`, without decompression (42.7 s). The size of the combined file (41,239,060,445 bytes) equals the sum of the ten files.
+- The MD5 checksum of the combined file (`a16a2f2bb0104fd3df7b7160d2c4a417`) differs from the checksum given in the authors' `config.yaml` (`fa164a6e35c56ab84d9c004131905ac9`). The authors' combined file could therefore not be reproduced byte for byte. Possible reasons include a different order of the runs, different compression, or a different version of the files before upload to IGVF; the available information does not allow these to be distinguished.
