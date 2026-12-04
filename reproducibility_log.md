@@ -178,3 +178,11 @@
   - The combined file is a derived file. It can be regenerated from the original files by concatenation (runs 1 to 10, approximately 43 s), and its MD5 checksum (a16a2f2bb0104fd3df7b7160d2c4a417) is recorded in this log, so a regenerated file can be verified to be identical.
   - Deleting the original files instead would have required a new download (approximately 45 min) for any later re-run or verification against IGVF checksums.
 - After the deletion, 114 GB were free on /loctmp.
+
+### Comparison for panels f and g (13H)
+
+- The authors' comparison function was executed through a wrapper script (code/run_comparison.py). The wrapper executes lines 1-92 of Figures/Figure1/comparison.py (authors' commit 97bd0aa) unchanged, so that comparison() is defined exactly as in the authors' code. The module-level calls at the end of the authors' script, which refer to the authors' local paths and to other tools, are not executed. Only the input paths were adapted.
+- The quant_unfiltered directories and the kb JSON summaries of the four 13H runs were copied to ~/lrk-results/runs/ (approximately 73 MB) as a backup, because /loctmp is not permanent storage. The comparison was run on these copies.
+- The script was run with the arguments f and g. The full console output was saved to results/figure1/comparison_13H.txt, and the two figures were saved to results/figure1/.
+- Panel f (13H, C57BL/6J): CCC 0.9550752009719641, Pearson's r 0.955270977684427, Spearman's rho 0.8652224875467363.
+- Panel g (13H, CAST/EiJ): CCC 0.9560101032378132, Pearson's r 0.9562077405164152, Spearman's rho 0.8678453799182153.
