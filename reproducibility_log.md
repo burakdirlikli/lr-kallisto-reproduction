@@ -186,3 +186,27 @@
 - The script was run with the arguments f and g. The full console output was saved to results/figure1/comparison_13H.txt, and the two figures were saved to results/figure1/.
 - Panel f (13H, C57BL/6J): CCC 0.9550752009719641, Pearson's r 0.955270977684427, Spearman's rho 0.8652224875467363.
 - Panel g (13H, CAST/EiJ): CCC 0.9560101032378132, Pearson's r 0.9562077405164152, Spearman's rho 0.8678453799182153.
+
+## 2026-12-05
+
+### Download and verification of the 13G files
+
+- The two 13G FASTQ files were downloaded from IGVF with wget (list in fastq/urls_13G.txt): the ONT file IGVFFI2224QAWI (83,297,971,550 B) and the Illumina R1 file IGVFFI6880QBPQ (12,396,120,541 B). The download (89 GB) took 1 h 37 min (15.6 MB/s) and finished on 2026-12-04 at 15:10.
+- The MD5 checksums were retrieved from the IGVF API and computed locally. For both files, the IGVF checksum, the locally computed checksum and the checksum given in the authors' configuration were identical (ONT 7425dfe4ef2e843d7ea29d648f72a2cd; Illumina R1 d77e8a68d9e8f50554567b230a889797). The 13G files are therefore identical to the files used by the authors; unlike for 13H, no concatenation was required, because the 13G ONT data are provided as a single file.
+- A download manifest listing path, size, MD5 checksum and source URL of all 17 input files (13H and 13G FASTQ files and the four reference files) was generated from the recorded checksums and saved as notes/download_manifest.tsv.
+
+### Quantification of the 13G samples
+
+- The four 13G quantifications were started on 2026-12-05 as a single sequential queue in tmux (C57BL/6J first, then CAST/EiJ; Illumina before ONT in each case), with the same parameters as for 13H.
+- Illumina (R1), k31, mm39: 11:19.11 wall time, maximum RSS 2,108,824 kB, 661% CPU, exit status 0.
+
+- ONT (IGVFFI2224QAWI), k63, mm39: 1:39:48 wall time, maximum RSS 2,109,324 kB, 788% CPU, exit status 0.
+- Illumina (R1), k31, CAST/EiJ: 8:54.04 wall time, maximum RSS 2,108,864 kB, 677% CPU, exit status 0.
+- ONT (IGVFFI2224QAWI), k63, CAST/EiJ: 1:24:17 wall time, maximum RSS 2,109,056 kB, 787% CPU, exit status 0.
+- With these runs, all eight quantifications required for Figure 1d-g were completed. The quant_unfiltered directories and kb JSON summaries of the 13G runs were copied to ~/lrk-results/runs/ as a backup.
+
+### Comparison for panels d and e (13G)
+
+- The wrapper script code/run_comparison.py was run with the arguments d and e. The full console output was saved to results/figure1/comparison_13G.txt, and the two figures were saved to results/figure1/.
+- Panel d (13G, C57BL/6J): CCC 0.9549065357215795, Pearson's r 0.954912633478472, Spearman's rho 0.8853152332283946.
+- Panel e (13G, CAST/EiJ): CCC 0.9548449523069933, Pearson's r 0.9548571360002447, Spearman's rho 0.8869794319380914.

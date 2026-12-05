@@ -1,0 +1,34 @@
+<string>:11: DeprecationWarning: The default value for `spmatrix` is changing to `False` in v1.20.
+             That means the default return type will be a sparse array.
+             Unless you use * instead of @, ** for matrix power, or you depend
+             on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
+             See the spmatrix to sparray migration guide for details.
+             https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+             
+<string>:18: DeprecationWarning: The default value for `spmatrix` is changing to `False` in v1.20.
+             That means the default return type will be a sparse array.
+             Unless you use * instead of @, ** for matrix power, or you depend
+             on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
+             See the spmatrix to sparray migration guide for details.
+             https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+             
+<string>:34: RuntimeWarning: divide by zero encountered in divide
+<string>:34: RuntimeWarning: invalid value encountered in divide
+=== Panel d ===
+/home/dib56838/lrk-results/runs/b01_nanopore_13G_bulk_k63_mm39/quant_unfiltered /home/dib56838/lrk-results/runs/b01_next1_13G_bulk_k31_mm39/quant_unfiltered C57BL/6J
+lr-kallisto compared with short: /home/dib56838/lrk-results/runs/b01_next1_13G_bulk_k31_mm39/quant_unfiltered
+MRD nan
+nrmse 0.29977804925729484
+0.9549065357215795
+Pearson's r:	 0.954912633478472
+Spearman's rho:	 0.8853152332283946
+Kendall's tau:	 0.781213247732849
+=== Panel e ===
+/home/dib56838/lrk-results/runs/b01_nanopore_13G_bulk_k63_casteij/quant_unfiltered /home/dib56838/lrk-results/runs/b01_next1_13G_bulk_k31_casteij/quant_unfiltered CAST/EiJ
+lr-kallisto compared with short: /home/dib56838/lrk-results/runs/b01_next1_13G_bulk_k31_casteij/quant_unfiltered
+MRD nan
+nrmse 0.299791759690121
+0.9548449523069933
+Pearson's r:	 0.9548571360002447
+Spearman's rho:	 0.8869794319380914
+Kendall's tau:	 0.7809936171409835
