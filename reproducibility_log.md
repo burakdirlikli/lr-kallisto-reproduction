@@ -199,7 +199,6 @@
 
 - The four 13G quantifications were started on 2026-12-05 as a single sequential queue in tmux (C57BL/6J first, then CAST/EiJ; Illumina before ONT in each case), with the same parameters as for 13H.
 - Illumina (R1), k31, mm39: 11:19.11 wall time, maximum RSS 2,108,824 kB, 661% CPU, exit status 0.
-
 - ONT (IGVFFI2224QAWI), k63, mm39: 1:39:48 wall time, maximum RSS 2,109,324 kB, 788% CPU, exit status 0.
 - Illumina (R1), k31, CAST/EiJ: 8:54.04 wall time, maximum RSS 2,108,864 kB, 677% CPU, exit status 0.
 - ONT (IGVFFI2224QAWI), k63, CAST/EiJ: 1:24:17 wall time, maximum RSS 2,109,056 kB, 787% CPU, exit status 0.
@@ -210,3 +209,9 @@
 - The wrapper script code/run_comparison.py was run with the arguments d and e. The full console output was saved to results/figure1/comparison_13G.txt, and the two figures were saved to results/figure1/.
 - Panel d (13G, C57BL/6J): CCC 0.9549065357215795, Pearson's r 0.954912633478472, Spearman's rho 0.8853152332283946.
 - Panel e (13G, CAST/EiJ): CCC 0.9548449523069933, Pearson's r 0.9548571360002447, Spearman's rho 0.8869794319380914.
+
+### Scripts, run logs and environment
+
+- The commands used for download, checksum verification, index construction and quantification were collected in code/run_quantification.sh in the order in which they were executed. The steps were run manually in tmux and not as a single script.
+- The original log files of all index and quantification runs (including the GNU time measurements), the checksum files and the download logs were copied from the workstation to results/logs/. In the download logs, the temporary signed query strings of the redirected Amazon S3 URLs were removed before the files were added to the repository.
+- The conda environment used on the workstation (lr-kallisto-fig1) was exported with micromamba env export and saved as environment_lr-kallisto-fig1.yml.

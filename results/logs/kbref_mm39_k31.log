@@ -1,0 +1,28 @@
+[2026-12-03 00:03:07,213]    INFO [ref] Preparing ../ref/mm39.fa.gz, ../ref/mm39.gtf.gz
+[2026-12-03 00:03:24,575]    INFO [ref] Splitting genome ../ref/mm39.fa.gz into cDNA at /loctmp/dib56838/lrk/index/ref_mm39_k31/tmp/tmpokqzdka4
+[2026-12-03 00:03:56,300]    INFO [ref] Concatenating 1 cDNAs to ref_mm39_k31/mm39_kb_k31.cdna.fa
+[2026-12-03 00:03:56,584]    INFO [ref] Creating transcript-to-gene mapping at ref_mm39_k31/mm39_kb_t2g_k31.txt
+[2026-12-03 00:03:57,189]    INFO [ref] Indexing ref_mm39_k31/mm39_kb_k31.cdna.fa to ref_mm39_k31/mm39_kb_k31.idx
+	Command being timed: "/home/dib56838/.local/bin/micromamba run -n lr-kallisto-fig1 kb ref -i ref_mm39_k31/mm39_kb_k31.idx -k 31 -g ref_mm39_k31/mm39_kb_t2g_k31.txt -f1 ref_mm39_k31/mm39_kb_k31.cdna.fa ../ref/mm39.fa.gz ../ref/mm39.gtf.gz --opt-off --tmp ref_mm39_k31/tmp"
+	User time (seconds): 1095.75
+	System time (seconds): 43.94
+	Percent of CPU this job got: 397%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:47.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2968032
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 34
+	Minor (reclaiming a frame) page faults: 1190565
+	Voluntary context switches: 64449
+	Involuntary context switches: 147243
+	Swaps: 0
+	File system inputs: 5272
+	File system outputs: 2368568
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

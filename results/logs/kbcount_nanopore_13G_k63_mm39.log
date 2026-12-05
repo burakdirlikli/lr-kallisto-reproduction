@@ -1,0 +1,30 @@
+[2026-12-05 13:50:05,919] WARNING [main] `--fragment-l` and `--fragment-s` not provided. Assuming all transcripts have the exact same length.
+[2026-12-05 13:50:09,004]    INFO [count] Using index ../index/ref_mm39_k63/mm39_kb_k63.idx to generate BUS file to b01_nanopore_13G_bulk_k63_mm39 from
+[2026-12-05 13:50:09,004]    INFO [count]         ../fastq/IGVFFI2224QAWI.fastq.gz
+[2026-12-05 15:28:49,913]    INFO [count] Sorting BUS file b01_nanopore_13G_bulk_k63_mm39/output.bus to b01_nanopore_13G_bulk_k63_mm39/tmp/output.s.bus
+[2026-12-05 15:28:53,948]    INFO [count] Inspecting BUS file b01_nanopore_13G_bulk_k63_mm39/tmp/output.s.bus
+[2026-12-05 15:28:55,062]    INFO [count] Generating count matrix b01_nanopore_13G_bulk_k63_mm39/counts_unfiltered/cells_x_tcc from BUS file b01_nanopore_13G_bulk_k63_mm39/tmp/output.s.bus
+[2026-12-05 15:28:56,932]    INFO [count] Quantifying transcript abundances to b01_nanopore_13G_bulk_k63_mm39/quant_unfiltered from mtx file b01_nanopore_13G_bulk_k63_mm39/counts_unfiltered/cells_x_tcc.mtx
+	Command being timed: "/home/dib56838/.local/bin/micromamba run -n lr-kallisto-fig1 kb count --overwrite -x bulk --opt-off --parity single --tcc --matrix-to-directories --long --threshold 0.8 -k 63 -i ../index/ref_mm39_k63/mm39_kb_k63.idx -g ../index/ref_mm39_k63/mm39_kb_t2g_k63.txt -o b01_nanopore_13G_bulk_k63_mm39 ../fastq/IGVFFI2224QAWI.fastq.gz"
+	User time (seconds): 47176.40
+	System time (seconds): 33.13
+	Percent of CPU this job got: 788%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:39:48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2109324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 10799
+	Minor (reclaiming a frame) page faults: 729963
+	Voluntary context switches: 224280
+	Involuntary context switches: 260683
+	Swaps: 0
+	File system inputs: 165755712
+	File system outputs: 3801480
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,31 @@
+[2026-12-04 02:59:16,569] WARNING [main] `--fragment-l` and `--fragment-s` not provided. Assuming all transcripts have the exact same length.
+[2026-12-04 02:59:20,037]    INFO [count] Using index ../index/ref_casteij_k63/casteij_kb_k63.idx to generate BUS file to b01_nanopore_13H_bulk_k63_casteij from
+[2026-12-04 02:59:20,037]    INFO [count]         ../fastq/13H_ONT_combined.fastq.gz
+[2026-12-04 04:00:35,259]    INFO [count] Sorting BUS file b01_nanopore_13H_bulk_k63_casteij/output.bus to b01_nanopore_13H_bulk_k63_casteij/tmp/output.s.bus
+[2026-12-04 04:00:37,167]    INFO [count] Inspecting BUS file b01_nanopore_13H_bulk_k63_casteij/tmp/output.s.bus
+[2026-12-04 04:00:38,279]    INFO [count] Generating count matrix b01_nanopore_13H_bulk_k63_casteij/counts_unfiltered/cells_x_tcc from BUS file b01_nanopore_13H_bulk_k63_casteij/tmp/output.s.bus
+[2026-12-04 04:00:39,933]    INFO [count] Quantifying transcript abundances to b01_nanopore_13H_bulk_k63_casteij/quant_unfiltered from mtx file b01_nanopore_13H_bulk_k63_casteij/counts_unfiltered/cells_x_tcc.mtx
+warning  libmamba Failed to remove file '/tmp/xdg-cache-dib56838/mamba/proc/805857.json' : Success
+	Command being timed: "/home/dib56838/.local/bin/micromamba run -n lr-kallisto-fig1 kb count --overwrite --long --threshold 0.8 -x bulk -k 63 -i ../index/ref_casteij_k63/casteij_kb_k63.idx -g ../index/ref_casteij_k63/casteij_kb_t2g_k63.txt -o b01_nanopore_13H_bulk_k63_casteij ../fastq/13H_ONT_combined.fastq.gz --opt-off --parity single --tcc --matrix-to-directories"
+	User time (seconds): 29357.71
+	System time (seconds): 8.01
+	Percent of CPU this job got: 788%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:02:02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2107540
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 10
+	Minor (reclaiming a frame) page faults: 518845
+	Voluntary context switches: 153761
+	Involuntary context switches: 126631
+	Swaps: 0
+	File system inputs: 372648
+	File system outputs: 714544
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

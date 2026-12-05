@@ -1,0 +1,15 @@
+fastq/IGVFFI7378FTOR.fastq.gz: OK
+fastq/IGVFFI3448XIOT.fastq.gz: OK
+fastq/IGVFFI1864QUQG.fastq.gz: OK
+fastq/IGVFFI5928VRYG.fastq.gz: OK
+fastq/IGVFFI9935UOGM.fastq.gz: OK
+fastq/IGVFFI5938USSN.fastq.gz: OK
+fastq/IGVFFI9066CRFG.fastq.gz: OK
+fastq/IGVFFI7995EHHB.fastq.gz: OK
+fastq/IGVFFI4230BKLF.fastq.gz: OK
+fastq/IGVFFI3766OUJU.fastq.gz: OK
+fastq/IGVFFI7638IJFU.fastq.gz: OK
+ref/mm39.fa.gz: OK
+ref/mm39.gtf.gz: OK
+ref/casteij.gtf.gz: OK
+ref/casteij.fa.gz: OK

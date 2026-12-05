@@ -1,0 +1,15 @@
+e0885572190aceb340f18bf7972e5e8a  fastq/IGVFFI7378FTOR.fastq.gz
+54288dc4c4778f27661ab5a915d7f451  fastq/IGVFFI3448XIOT.fastq.gz
+e842a8050a1ff3049d6e480a507aec97  fastq/IGVFFI1864QUQG.fastq.gz
+f87d31aeb3cf7963a733fef1779b1c5e  fastq/IGVFFI5928VRYG.fastq.gz
+5cb2f102266008331a1b4e2bfad25a45  fastq/IGVFFI9935UOGM.fastq.gz
+f09ab71b47c8eb1c37bc11fe4775d72c  fastq/IGVFFI5938USSN.fastq.gz
+2219bd047e6e948e5d6d3f14761406ea  fastq/IGVFFI9066CRFG.fastq.gz
+2c6a332802245152cdd84c4840876ad9  fastq/IGVFFI7995EHHB.fastq.gz
+29f77b0968dbdcf3048fa2d054ddeffc  fastq/IGVFFI4230BKLF.fastq.gz
+3818c22a8c5eb35a9ed747e7314c70e9  fastq/IGVFFI3766OUJU.fastq.gz
+00bcecc5012670839b1b1bf9dc79757e  fastq/IGVFFI7638IJFU.fastq.gz
+41ace1b7157b98b393746aef5d1287a8  ref/mm39.fa.gz
+5f188df030d4ef389eee8f026ac1a3ce  ref/mm39.gtf.gz
+fd1f82dafc66174a9bda463a577d38fd  ref/casteij.gtf.gz
+2ff0df357b1ec97cf12726779df2ea73  ref/casteij.fa.gz

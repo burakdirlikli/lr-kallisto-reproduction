@@ -1,0 +1,29 @@
+[2026-12-03 00:07:54,325]    INFO [ref] Preparing ../ref/casteij.fa.gz, ../ref/casteij.gtf.gz
+[2026-12-03 00:08:12,332]    INFO [ref] Splitting genome ../ref/casteij.fa.gz into cDNA at /loctmp/dib56838/lrk/index/ref_casteij_k63/tmp/tmpyeij24oh
+[2026-12-03 00:08:54,803]    INFO [ref] Concatenating 1 cDNAs to ref_casteij_k63/casteij_kb_k63.cdna.fa
+[2026-12-03 00:08:55,066]    INFO [ref] Creating transcript-to-gene mapping at ref_casteij_k63/casteij_kb_t2g_k63.txt
+[2026-12-03 00:08:55,633] WARNING [ref] Using provided k-mer length 63 instead of optimal length 31
+[2026-12-03 00:08:55,633]    INFO [ref] Indexing ref_casteij_k63/casteij_kb_k63.cdna.fa to ref_casteij_k63/casteij_kb_k63.idx
+	Command being timed: "/home/dib56838/.local/bin/micromamba run -n lr-kallisto-fig1 kb ref -i ref_casteij_k63/casteij_kb_k63.idx -k 63 -g ref_casteij_k63/casteij_kb_t2g_k63.txt -f1 ref_casteij_k63/casteij_kb_k63.cdna.fa ../ref/casteij.fa.gz ../ref/casteij.gtf.gz --opt-off --tmp ref_casteij_k63/tmp"
+	User time (seconds): 1401.23
+	System time (seconds): 38.81
+	Percent of CPU this job got: 311%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:41.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2262508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 435379
+	Voluntary context switches: 44829
+	Involuntary context switches: 252182
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 2089976
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

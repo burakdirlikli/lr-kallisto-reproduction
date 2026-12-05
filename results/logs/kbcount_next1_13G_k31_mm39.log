@@ -1,0 +1,30 @@
+[2026-12-05 13:39:04,180] WARNING [main] `--fragment-l` and `--fragment-s` not provided. Assuming all transcripts have the exact same length.
+[2026-12-05 13:39:12,021]    INFO [count] Using index ../index/ref_mm39_k31/mm39_kb_k31.idx to generate BUS file to b01_next1_13G_bulk_k31_mm39 from
+[2026-12-05 13:39:12,021]    INFO [count]         ../fastq/IGVFFI6880QBPQ.fastq.gz
+[2026-12-05 13:48:26,790]    INFO [count] Sorting BUS file b01_next1_13G_bulk_k31_mm39/output.bus to b01_next1_13G_bulk_k31_mm39/tmp/output.s.bus
+[2026-12-05 13:48:32,903]    INFO [count] Inspecting BUS file b01_next1_13G_bulk_k31_mm39/tmp/output.s.bus
+[2026-12-05 13:48:34,007]    INFO [count] Generating count matrix b01_next1_13G_bulk_k31_mm39/counts_unfiltered/cells_x_tcc from BUS file b01_next1_13G_bulk_k31_mm39/tmp/output.s.bus
+[2026-12-05 13:48:35,908]    INFO [count] Quantifying transcript abundances to b01_next1_13G_bulk_k31_mm39/quant_unfiltered from mtx file b01_next1_13G_bulk_k31_mm39/counts_unfiltered/cells_x_tcc.mtx
+	Command being timed: "/home/dib56838/.local/bin/micromamba run -n lr-kallisto-fig1 kb count --overwrite -x bulk --opt-off --parity single --tcc --matrix-to-directories -k 31 -i ../index/ref_mm39_k31/mm39_kb_k31.idx -g ../index/ref_mm39_k31/mm39_kb_t2g_k31.txt -o b01_next1_13G_bulk_k31_mm39 ../fastq/IGVFFI6880QBPQ.fastq.gz"
+	User time (seconds): 4482.59
+	System time (seconds): 7.59
+	Percent of CPU this job got: 661%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:19.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2108824
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1023
+	Minor (reclaiming a frame) page faults: 1152973
+	Voluntary context switches: 147318
+	Involuntary context switches: 25513
+	Swaps: 0
+	File system inputs: 740944
+	File system outputs: 6471136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
