@@ -14,11 +14,12 @@ The data and code inspection, calculations, analysis decisions and log entries a
 
 **Throughout the project:** Grammar and usage corrections in project files.
 
+
 ## Claude (Anthropic)
 **1–6 December 2026 (Deliverable 3):** Help with commands and error messages on the FIDS workstation. All commands were run and all outputs were checked by me.
 
-**Scripts:** After organizing the two scripts in the `code/` directory, feedback was received from Claude.
+**Scripts:** The two scripts in code/ were organized by me, and feedback on them was received from Claude.
 
-**Log and README text:** Claude was used to assist with language editing of the English versions of Deliverable 3 inputs and the translation of complex concepts.
+**Log and README text:** Claude was used to assist with language editing of the English versions of Deliverable 3 entries and the translation of complex technical terms in my texts from Turkish to English.
 
 **Not used for:** Selecting the claim or scope, executing the commands, and interpreting the output; comparing the reproduced results with the paper; and evaluating whether the reproduction was successful. These evaluations are my own work.
