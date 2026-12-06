@@ -215,3 +215,12 @@
 - The commands used for download, checksum verification, index construction and quantification were collected in code/run_quantification.sh in the order in which they were executed. The steps were run manually in tmux and not as a single script.
 - The original log files of all index and quantification runs (including the GNU time measurements), the checksum files and the download logs were copied from the workstation to results/logs/. In the download logs, the temporary signed query strings of the redirected Amazon S3 URLs were removed before the files were added to the repository.
 - The conda environment used on the workstation (lr-kallisto-fig1) was exported with micromamba env export and saved as environment_lr-kallisto-fig1.yml.
+
+
+## 2026-12-06
+
+### Comparison with the published values and README update
+
+- The reproduced CCC, Pearson and Spearman values of panels d–g were compared with the values shown in Figure 1d–g of the paper, using the criterion from the Deliverable 1 plan (agreement after rounding to two decimal places). All 12 comparisons matched: 0.95 / 0.95 / 0.89 for panels d and e, and 0.96 / 0.96 / 0.87 for panels f and g.
+- Because the paper reports only two decimal places, agreement at higher precision cannot be assessed.
+- The "Deliverable 3: Reproduction Results" section was added to README.md, and the "Current status" and "Directory structure" sections were updated. The skipped pilot run and the unresolved MD5 difference of the combined 13H ONT file are listed there as deviations and open questions.

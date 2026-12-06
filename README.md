@@ -20,22 +20,27 @@ and technical difficulties.
 
 - Reproduction target: Figure 1d–g (agreement between ONT and Illumina
   transcript abundance estimates).
-- Deliverable 1 (reproduction plan) was submitted on 1 November 2026.
-- The analysis will be carried out on the FIDS workstation. Access was
-  confirmed on 12 November 2026.
-- The software environment was set up on the FIDS workstation and access to
-  the input data was confirmed on 14 November 2026.
-- Indexes from the real references have not been built yet.
-- So far, I have tested the installation with synthetic data. I have not yet
-  run transcript quantification from the original FASTQ reads.
+- Deliverable 1 (reproduction plan) was submitted on 1 November 2026 and
+  Deliverable 2 on 15 November 2026.
+- The analysis was carried out on the FIDS workstation (`bs200`).
+- Deliverable 3 (1–6 December 2026): all input files were downloaded and
+  verified by MD5 checksum, four indexes were built, and all eight
+  quantifications for Figure 1d–g were run from the original FASTQ reads.
+  All four panels were reproduced; see "Deliverable 3: Reproduction Results".
 
 ## Directory structure
 
 - Long-read sequencing transcriptome quantification with lr-kallisto.pdf:
   The assigned paper.
 - assignments/: Deliverable drafts and final submissions.
+- code/: Commands used for download, indexing and quantification
+  (`run_quantification.sh`) and the comparison script (`run_comparison.py`).
+- results/figure1/: Reproduced Figure 1d–g panels and metric outputs.
+- results/logs/: Original logs of the index, quantification, checksum and
+  download steps.
 - [environment.yml](environment.yml): Software dependencies for the tested analysis environment.
-- notes/: Source, computational environment and AI usage records.
+- environment_lr-kallisto-fig1.yml: Exported environment used on the FIDS workstation.
+- notes/: Sources, download manifest, computational environment and AI usage records.
 - reproducibility_log.md: Dated record of the project work.
 
 ## Deliverable 1: Reproduction Plan
@@ -74,6 +79,41 @@ On 14 November 2026, I checked access from `bs200` by requesting the first
 two bytes of each of the 13 FASTQ files and four reference files. All 17
 requests returned HTTP 206 and the gzip signature `1f8b`.
 
+## Deliverable 3: Reproduction Results
+
+### What was reproduced
+The comparison of ONT and Illumina transcript abundance estimates in Figure 1d–g of the paper was reproduced from the raw FASTQ files. The quantification commands of the authors' workflow were run with the same core parameters, and the authors' comparison function was used with only the input paths adapted.
+
+### Results and agreement with the paper
+The success criterion was stated in the Deliverable 1 plan as "check whether they match when rounded to two decimal places" and was therefore fixed before the results were seen. The CCC, Pearson and Spearman values met this criterion in all four panels:
+
+- Panels d and e (13G, exome capture; C57BL/6J and CAST/EiJ): 0.95 / 0.95 / 0.89
+- Panels f and g (13H, non-capture; C57BL/6J and CAST/EiJ): 0.96 / 0.96 / 0.87
+
+All 12 metric comparisons matched the published values.
+
+### Interpretation
+The capture and non-capture conditions were part of the four panels selected in Deliverable 1, not an objective added afterwards. With capture, Spearman was higher, whereas CCC and Pearson were slightly lower, so these panels do not show that capture improves all metrics. The results support strong agreement between long-read and short-read abundance estimates, but they are not an accuracy test against known true abundances.
+
+### Runtimes
+Following the instructor's feedback, runtimes were measured. Excluding download and index construction, quantification took approximately 9–11 min for Illumina and 62–100 min for ONT. Because hardware and data sizes differ from the paper, these values are not a controlled benchmark of the paper's speed claim. The start of the first 13H Illumina run overlapped with file concatenation and MD5 computation; the effect was not measured. The runtimes are therefore condition-dependent observations for the environment used.
+
+### Deviations and open questions
+- The commands were run directly instead of through Snakemake.
+- The planned pilot on a subset of reads was not carried out; the smallest real run (13H Illumina, mm39) served as the first test on real data.
+- The MD5 checksum of the combined 13H ONT file, created from ten verified IGVF files, did not match that of the authors' combined file, so byte-level identity of this input could not be confirmed. The order of concatenation, the compression, or a different version of the files before upload to IGVF are possible explanations; the exact cause is unknown. The matching metrics do not remove this uncertainty, but show that the selected results could be obtained with this input at two-decimal precision.
+
+### Conclusion
+The numerical results of the selected panels were reproduced. The paper's broader claims on speed and on the benefit of capture should be interpreted within the limits of these findings.
+
+### Files
+- Quantification commands: `code/run_quantification.sh`
+- Comparison script: `code/run_comparison.py`
+- Figures and metrics: `results/figure1/`
+- Run, checksum and download logs: `results/logs/`
+- Input files (size, MD5, source URL): `notes/download_manifest.tsv`
+- Exported environment: `environment_lr-kallisto-fig1.yml`
+- Detailed record: `reproducibility_log.md`
 
 ## Computational environment
 
